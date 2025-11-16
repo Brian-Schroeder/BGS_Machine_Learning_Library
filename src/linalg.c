@@ -1,3 +1,5 @@
+#include <stdio.h>
+
 /**
  * ##################################
  * Vector Operations
@@ -11,16 +13,59 @@
  * - a: pointer to first vector (length `size`)
  * - b: pointer to second vector (length `size`)
  * - size: number of elements in each vector
+ * - out: pointer to float where the result will be stored
  *
  * Returns:
- * - integer (implementation detail in this project). Typically should return
- *   the dot product as an integer or status code; header declares prototype.
+ * - 0 on success
+ * - -1 on error (invalid arguments)
  *
  * Notes / edge cases:
  * - Caller must ensure `a` and `b` are valid and `size > 0`.
+ * 
+ * 
+ * Preconditions: 
+ * - a != NULL
+ * - b != NULL
+ * - out != NULL
+ * - size > 0
+ * - Both vectors must contain at least 'size' elements.
+ * 
+ * Postconditions:
+ * - '*out' contains the computed dot product.
+ * 
+ * Error Conditions:
+ * - Returns -1 if inputs are invalid (e.g., NULL pointers or non-positive size).
+ * - Behavior undefined if a and b overlap in memory.
+ * 
+ * Side Effects:
+ * - None.
+ * 
+ * Complexity:
+ * - Time: O(size)
  */
-int dotProduct(float* a, float* b, int size) {
+int dotProduct(float* a, float* b, int size, float* out) {
+    /*
+     * Error checking
+     */
+    if (a == NULL || b == NULL || out == NULL) {
+        return -1;
+    }
+    if (size <= 0) {
+        return -1;
+    }
 
+    /*
+     * Dot product
+     */
+    *out = 0.0f;
+    for (int i = 0; i < size; i++) {
+        *out += a[i] * b[i];
+    }
+
+    /*
+     * execution successful
+     */
+    return 0;
 }
 
 /**
@@ -29,15 +74,57 @@ int dotProduct(float* a, float* b, int size) {
  * Parameters:
  * - a: first input vector (length `size`)
  * - b: second input vector (length `size`)
- * - result: output buffer (length `size`) where the sum will be written
+ * - out: out vector (length `size`) where the sum will be written
  * - size: number of elements
  *
  * Returns:
- * - integer status code (0 for success, non-zero for error) as per project
- *   conventions.
+ * - 0 on success
+ * - -1 on error (invalid arguments)
+ * 
+ * Preconditions: 
+ * - a != NULL
+ * - b != NULL
+ * - out != NULL
+ * - size > 0
+ * - a, b, and out vectors must contain at least 'size' elements.
+ * - out must point to writable memory
+ * 
+ * Postconditions:
+ * - For all i in [0, size), out[i] == a[i] + b[i].
+ * 
+ * Error Conditions:
+ * - Returns -1 if a, b, or out are NULL.
+ * - Returns -1 if size <= 0
+ * - Behavior undefined if memory regions overlap.
+ * 
+ * Side Effects:
+ * - Writes results into 'out'.
+ * 
+ * Complexity:
+ * - Time: O(size)
  */
-int vectorAdd(float* a, float* b, float* result, int size) {
-       
+int vectorAdd(float* a, float* b, int size, float* out) {
+    /**
+     * Error checking
+     */
+    if (a == NULL || b == NULL || out == NULL) {
+        return -1;
+    }
+    if (size <= 0) {
+        return -1;
+    }
+
+    /**
+     * vector addition
+     */
+    for (int i = 0; i < size; i++) {
+        out[i] = a[i] + b[i];
+    }
+
+    /**
+     * execution successful
+     */
+    return 0;
 }
 
 

@@ -1,6 +1,33 @@
 #ifndef LINALG_H
 #define LINALG_H
 
+typedef struct {
+  int length;
+  float* data;
+
+  /**
+   * Rep invariant:
+   * - length > 0
+   * - data != NULL
+   * - data points to at least 'length' floats
+   */
+} Vector;
+
+typedef struct {
+  int rows;
+  int cols;
+  float** data;
+
+  /**
+   * Rep invariant:
+   * - rows > 0
+   * - cols > 0
+   * - data != NULL
+   * - data points to at least 'rows' pointers, each pointing to at least
+   *   'cols' floats.
+   */
+} Matrix;
+
 /**
  * ##################################
  * Vector Operations
