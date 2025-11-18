@@ -289,8 +289,59 @@ int vectorNorm (float* v, int size, float* out) {
     return 0;
 }
 
+/**
+ * Normalize vector v
+ * 
+ * Parameters:
+ * - v: input vector (length `size`).
+ * - out: output vector (length `size`) where normalized values will be stored.
+ * - size: number of elements.
+ *
+ * Returns:
+ * - 0 on success.
+ * - -1 on error.
+ * 
+ * Preconditions: 
+ * - v != NULL.
+ * - out != NULL.
+ * - size > 0.
+ * - v must contain at least `size` elements.
+ * 
+ * Postconditions:
+ * - for all i in [0, size), out[i] == v[i] / norm, 
+ *   where norm = sqrt( sum(v[j] * v[j]) )
+ * 
+ * Error Conditions:
+ * - Returns -1 if v or out are NULL.
+ * - Returns -1 if size <= 0.
+ * - Returns -1 if the computed norm is 0 (cannot normalize the zero vector).
+ * 
+ * Side Effects:
+ * - Writes results into *out.
+ * 
+ * Complexity:
+ * - Time: O(size).
+ */
+int vectorScaleToUnit(float* v, int size, float* out) {
+    if (v == NULL || out == NULL || size <= 0) {
+        return -1;
+    }
 
-int vectorScaleToUnit() {
+    float norm = 0.0f;
+
+    /* Call vectorNorm */
+    if (vectorNorm(v, size, &norm) != 0) {
+        return -1;
+    }
+    /* vectorNorm returned 0 */
+    /* check for 0 vector, avoid div by 0 */
+    if (norm == 0) {
+        return -1;
+    }
+    /* scale to unit */
+    for (int i = 0; i < size; i++) {
+        out[i] = v[i] / norm;
+    }
 
     return 0;
 }
