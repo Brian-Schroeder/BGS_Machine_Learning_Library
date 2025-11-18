@@ -44,7 +44,7 @@
  * Complexity:
  * - Time: O(size).
  */
-int dotProduct(float* a, float* b, int size, float* out) {
+int dotProduct (float* a, float* b, int size, float* out) {
     /*
      * Error checking
      */
@@ -104,7 +104,7 @@ int dotProduct(float* a, float* b, int size, float* out) {
  * Complexity:
  * - Time: O(size).
  */
-int vectorAdd(float* a, float* b, int size, float* out) {
+int vectorAdd (float* a, float* b, int size, float* out) {
     /**
      * Error checking
      */
@@ -164,7 +164,7 @@ int vectorAdd(float* a, float* b, int size, float* out) {
  * Complexity:
  * - Time: O(size).
  */
-int scalarMultiplyVector(float scalar, float* v, int size, float* out) {
+int scalarMultiplyVector (float scalar, float* v, int size, float* out) {
     /**
      * Error checking 
      */
@@ -322,7 +322,7 @@ int vectorNorm (float* v, int size, float* out) {
  * Complexity:
  * - Time: O(size).
  */
-int vectorScaleToUnit(float* v, int size, float* out) {
+int vectorScaleToUnit (float* v, int size, float* out) {
     if (v == NULL || out == NULL || size <= 0) {
         return -1;
     }
@@ -352,55 +352,120 @@ int vectorScaleToUnit(float* v, int size, float* out) {
  * ###################################
  */
 
+/**
+ * Element-wise addition of two matrices: out = a + b.
+ * 
+ * Parameters:
+ * - a: input matrix in row-major order (length `rows * cols`).
+ * - b: input matrix in row-major order (length `rows * cols`).
+ * - rows: number of rows.
+ * - cols: number of columns.
+ * - out: output matrix (length `rows * cols`) where result values will be stored.
+ * 
+ * Returns:
+ * - 0 on success.
+ * - -1 on error.
+ * 
+ * Preconditions: 
+ * - a != NULL.
+ * - b != NULL.
+ * - out != NULL.
+ * - rows > 0.
+ * - cols > 0.
+ * - a must contain at least `rows * cols` elements.
+ * - b must contain at least `rows * cols` elements.
+ * 
+ * Postconditions:
+ * - For all r in [0, rows) and c in [0, cols),
+ *     out[r * cols + c] == a[r * cols + c] + b[r * cols + c]
+ * 
+ * Error Conditions:
+ * - Returns -1 if a, b, or out are NULL.
+ * - Returns -1 if rows <= 0 or cols <= 0.
+ * 
+ * Side Effects:
+ * - Writes results into out.
+ * 
+ * Complexity:
+ * - Time: O(rows * cols).
+ */
+int matrixAdd (float* a, float* b, int rows, int cols, float* out) {
+    if ((a == NULL || b == NULL || out == NULL) || (rows <= 0 || cols <= 0)) {
+        return -1;
+    }
+
+    int size = rows * cols;
+
+    for (int i = 0; i < size; i++) {
+        out[i] = a[i] + b[i];
+    }
+
+    return 0;
+}
+
 
 /**
- * Multiply two matrices: result = A * B.
- *
+ * Element-wise subtraction of two matrices: out = a - b.
+ * 
  * Parameters:
- * - A: left matrix with dimensions rowsA x colsA
- * - B: right matrix with dimensions colsA x colsB
- * - result: output matrix allocated with dimensions rowsA x colsB
- * - rowsA, colsA, colsB: matrix dimensions
- *
+ * - a: input matrix in row-major order (length `rows * cols`).
+ * - b: input matrix in row-major order (length `rows * cols`).
+ * - rows: number of rows.
+ * - cols: number of columns.
+ * - out: output matrix (length `rows * cols`) where result values will be stored.
+ * 
  * Returns:
- * - integer status code (0 success, non-zero error). Caller must ensure
- *   `result` points to properly allocated rows of length `colsB`.
+ * - 0 on success.
+ * - -1 on error.
+ * 
+ * Preconditions: 
+ * - a != NULL.
+ * - b != NULL.
+ * - out != NULL.
+ * - rows > 0.
+ * - cols > 0.
+ * - a must contain at least `rows * cols` elements.
+ * - b must contain at least `rows * cols` elements.
+ * 
+ * Postconditions:
+ * - For all r in [0, rows) and c in [0, cols),
+ *     out[r * cols + c] == a[r * cols + c] - b[r * cols + c]
+ * 
+ * Error Conditions:
+ * - Returns -1 if a, b, or out are NULL.
+ * - Returns -1 if rows <= 0 or cols <= 0.
+ * 
+ * Side Effects:
+ * - Writes results into out.
+ * 
+ * Complexity:
+ * - Time: O(rows * cols).
  */
-int matrixMultiply(float** A, float** B, float** result, int rowsA, int colsA, int colsB) {
+int matrixSub (float* a, float* b, int rows, int cols, float* out) {
+    if ((a == NULL || b == NULL || out == NULL) || (rows <= 0 || cols <= 0)) {
+        return -1;
+    }
+
+    int size = rows * cols;
+
+    for (int i = 0; i < size; i++) {
+        out[i] = a[i] - b[i];
+    }
+
+    return 0;
+}
+
+
+int matrixMultiply (float* a, float* b, int rows, int cols, float* out) {
 
 }
 
-/**
- * Transpose a matrix: result = A^T
- *
- * Parameters:
- * - A: input matrix with dimensions rows x cols
- * - result: output matrix with dimensions cols x rows
- * - rows, cols: dimensions of A
- *
- * Returns:
- * - integer status code.
- */
-int transposeMatrix(float** A, float** result, int rows, int cols) {
+
+int transposeMatrix (float* a, int rows, int cols, float* out) {
 
 }
 
-/**
- * Compute the inverse of a small square matrix (n x n).
- *
- * Parameters:
- * - A: input square matrix (n x n)
- * - result: output matrix (n x n) to receive A^{-1}
- * - n: dimension of the matrix
- *
- * Returns:
- * - integer status (0 on success, non-zero if matrix is singular or on error).
- *
- * Notes:
- * - This is intended for small matrices (e.g., 2x2, 3x3) as noted in the
- *   original stub; a robust implementation should check for singularity.
- */
-int inverse_matrix(float** A, float** result, int n) {
+
+int inverse_matrix (float* a, int n, float* out) {
 
 }
-
