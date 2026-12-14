@@ -1,6 +1,14 @@
 #ifndef LINALG_H
 #define LINALG_H
 
+/**
+ * Every matrix in this library is a flat array of floats in row-major order:
+ * the element at row r, column c of a matrix with `cols` columns is
+ * data[r * cols + c].
+ *
+ * Every function here returns 0 on success and -1 on error.
+ */
+
 typedef struct {
   int length;
   float* data;
@@ -16,15 +24,14 @@ typedef struct {
 typedef struct {
   int rows;
   int cols;
-  float** data;
+  float* data;
 
   /**
    * Rep invariant:
    * - rows > 0
    * - cols > 0
    * - data != NULL
-   * - data points to at least 'rows' pointers, each pointing to at least
-   *   'cols' floats.
+   * - data points to at least 'rows * cols' floats in row-major order
    */
 } Matrix;
 
@@ -34,20 +41,35 @@ typedef struct {
  * ##################################
  */
 
- /**
-  * 
-  */
-int dotProduct(float* a, float* b, int size);
+/**
+ * *out = a . b
+ */
+int dotProduct(const float* a, const float* b, int size, float* out);
 
 /**
- * 
+ * out = a + b
  */
-void vectorAdd(float* a, float* b, float* result, int size);
+int vectorAdd(const float* a, const float* b, int size, float* out);
 
 /**
- * 
+ * out = scalar * v
  */
-void scalarMultiplyVector(float scalar, float* v, float* result, int size);
+int scalarMultiplyVector(float scalar, const float* v, int size, float* out);
+
+/**
+ * out = a - b
+ */
+int vectorSub(const float* a, const float* b, int size, float* out);
+
+/**
+ * *out = ||v|| (Euclidean length)
+ */
+int vectorNorm(const float* v, int size, float* out);
+
+/**
+ * out = v / ||v||. Fails on the zero vector.
+ */
+int vectorScaleToUnit(const float* v, int size, float* out);
 
 /**
  * ###################################
@@ -55,19 +77,30 @@ void scalarMultiplyVector(float scalar, float* v, float* result, int size);
  * ###################################
  */
 
- /**
-  * 
-  */
-void matrixMultiply(float** A, float** B, float** result, int rowsA, int colsA, int colsB);
+/**
+ * out = a + b, all (rows x cols)
+ */
+int matrixAdd(const float* a, const float* b, int rows, int cols, float* out);
 
 /**
- * 
+ * out = a - b, all (rows x cols)
  */
-void transposeMatrix(float** A, float** result, int rows, int cols);
+int matrixSub(const float* a, const float* b, int rows, int cols, float* out);
 
 /**
- * for small matricies
+ * out = a * b, where a is (rowsA x colsA), b is (colsA x colsB) and
+ * out is (rowsA x colsB)
  */
-int inverse_matrix(float** A, float** result, int n);
+int matrixMultiply(const float* a, const float* b, int rowsA, int colsA, int colsB, float* out);
+
+/**
+ * out = a^T, where a is (rows x cols) and out is (cols x rows)
+ */
+int transposeMatrix(const float* a, int rows, int cols, float* out);
+
+/**
+ * out = a^-1, both (n x n), for small matrices. Fails if a is singular.
+ */
+int inverse_matrix(const float* a, int n, float* out);
 
 #endif
